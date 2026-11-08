@@ -6,19 +6,7 @@
 /*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 22:40:30 by osousa-d          #+#    #+#             */
-/*   Updated: 2026/11/06 23:28:10 by osousa-d         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   megaphone.cpp                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/05 22:40:30 by osousa-d          #+#    #+#             */
-/*   Updated: 2026/11/06 23:18:59 by osousa-d         ###   ########.fr       */
+/*   Updated: 2026/11/07 22:32:31 by osousa-d         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +27,7 @@ class Megaphone
 	void stdoutDynamic(std::string words)
 	{
 		for (size_t	i = 0; i < words.length(); i++)
-		{
 			std::cout << static_cast<char>(std::toupper(static_cast<unsigned char>(words[i])));
-		}
 	}
 };
 
