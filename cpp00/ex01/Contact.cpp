@@ -6,14 +6,14 @@
 /*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 22:30:33 by osousa-d          #+#    #+#             */
-/*   Updated: 2026/11/07 22:39:14 by osousa-d         ###   ########.fr       */
+/*   Updated: 2026/11/08 23:53:24 by osousa-d         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "Contact.hpp"
 
-// Inicializando vazio
+// Initialize with empty fields.
 Contact::Contact() {}
 Contact::~Contact() {}
 

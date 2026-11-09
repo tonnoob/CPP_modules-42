@@ -6,7 +6,7 @@
 /*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 22:30:50 by osousa-d          #+#    #+#             */
-/*   Updated: 2026/11/07 22:32:17 by osousa-d         ###   ########.fr       */
+/*   Updated: 2026/11/08 21:35:55 by osousa-d         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,10 @@ class PhoneBook
 {
 	static const int	MAX_CONTACTS = 8;
 	Contact				_contacts[MAX_CONTACTS];
-	int					_count;
-	int					_validCount;
-	std::string			_formatRow(int index);
+	int					_contactCount;
+	int					_nextIndex;
+	std::string			_formatColumn(std::string value) const;
+	std::string			_formatRow(int index) const;
 		
 	public:
 		PhoneBook();
@@ -29,6 +30,6 @@ class PhoneBook
 
 		void	addContact(void);
 		void	listContacts(void);
-		void	showContact(void);
+		void	showContact(int index) const;
 };
 #endif
