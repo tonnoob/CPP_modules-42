@@ -11,10 +11,16 @@
 /* ************************************************************************** */
 
 #include "Zombie.hpp"
+#include <iostream>
 
-void announce( void ) 
+void Zombie::announce(void)
 {
+    std::cout << name << ": BraiiiiiiinnnzzzZ..." << std::endl;
+}
 
+Zombie::~Zombie()
+{
+    std::cout << name << ": had his brain blown out" << std::endl;
 }
 
 Zombie* newZombie( std::string name );
