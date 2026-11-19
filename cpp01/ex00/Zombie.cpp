@@ -18,6 +18,16 @@ void Zombie::announce(void)
     std::cout << name << ": BraiiiiiiinnnzzzZ..." << std::endl;
 }
 
+//Aqui o name à esquerda é o atributo da classe e o da direita é o parâmetro recebido:
+//Zombie::Zombie(std::string name)
+//{
+//    this->name = name;
+//}
+// Posso inicializar das 2 formas, a diferença é que o de baixo já limpa e é mais viavel na inicialização
+Zombie::Zombie(std::string name) : name(name)
+{
+}
+
 Zombie::~Zombie()
 {
     std::cout << name << ": had his brain blown out" << std::endl;
