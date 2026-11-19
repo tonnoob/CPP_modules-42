@@ -1,0 +1,28 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Zombie.hpp                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/18 20:47:48 by osousa-d          #+#    #+#             */
+/*   Updated: 2026/11/18 20:52:21 by osousa-d         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef ZOMBIE_H
+#define ZOMBIE_H
+#include <string>
+
+class Zombie
+{
+	std::string	name;
+	
+	public:
+		Zombie();
+		~Zombie();
+		
+		void announce( void ); 
+};
+
+#endif
