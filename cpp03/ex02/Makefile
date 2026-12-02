@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+         #
+#    By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/12/02 05:11:28 by otton-sousa       #+#    #+#              #
-#    Updated: 2026/12/02 13:23:43 by otton-sousa      ###   ########.fr        #
+#    Created: 2026/12/02 18:35:54 by osousa-d          #+#    #+#              #
+#    Updated: 2026/12/02 19:33:44 by osousa-d         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
