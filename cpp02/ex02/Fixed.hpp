@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Fixed.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
+/*   By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 23:26:18 by osousa-d          #+#    #+#             */
-/*   Updated: 2026/12/01 23:26:25 by osousa-d         ###   ########.fr       */
+/*   Updated: 2026/12/02 04:50:37 by otton-sousa      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ class Fixed
 
 	public:
 		Fixed();
+		Fixed(const Fixed &other);
 		Fixed(const int n);
 		Fixed(const float n);
-		Fixed(const Fixed &other);
 		Fixed &operator=(const Fixed &other);
 		~Fixed();
 

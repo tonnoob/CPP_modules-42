@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Fixed.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
+/*   By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:18:36 by osousa-d          #+#    #+#             */
-/*   Updated: 2026/12/01 23:25:33 by osousa-d         ###   ########.fr       */
+/*   Updated: 2026/12/02 04:50:22 by otton-sousa      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,11 @@ Fixed::Fixed(void) : _n(0)
 {
 }
 
+Fixed::Fixed(const Fixed &other) : _n(0)
+{
+	*this = other;
+}
+
 Fixed::Fixed(const int n) : _n(n * (1 << _n_bits))
 {
 }
@@ -25,11 +30,6 @@ Fixed::Fixed(const int n) : _n(n * (1 << _n_bits))
 Fixed::Fixed(const float n)
 	: _n(static_cast<int>(roundf(n * (1 << _n_bits))))
 {
-}
-
-Fixed::Fixed(const Fixed &other) : _n(0)
-{
-	*this = other;
 }
 
 Fixed::~Fixed(void)
