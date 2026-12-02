@@ -55,3 +55,57 @@ Resolução dos módulos de C++ da 42.
 - Abstração: manipular objetos pela sua interface, não pelos detalhes internos.
 - Nomes claros para classes, atributos e métodos.
 
+## CPP02: Aritmética de ponto fixo
+
+Na classe `Fixed`, com 8 bits fracionários, o fator de escala é:
+
+```cpp
+const int scale = 1 << _n_bits; // 256
+```
+
+O valor bruto `_n` representa o valor real multiplicado por `scale`. Por exemplo,
+`1.5` tem valor bruto `384`, e `2` tem valor bruto `512`.
+
+### Multiplicação
+
+**Errado — multiplicar os valores brutos sem ajustar a escala:**
+
+```text
+rawResult = 384 * 512 = 196608
+196608 / 256 = 768
+```
+
+O resultado seria `768`, mas `1.5 * 2` deveria ser `3`.
+
+**Correto — dividir o produto pelo fator de escala:**
+
+```cpp
+rawResult = (rawA * rawB) / scale;
+```
+
+```text
+(384 * 512) / 256 = 768
+768 / 256 = 3
+```
+
+### Divisão
+
+**Errado — dividir os valores brutos diretamente:**
+
+```text
+rawResult = 384 / 512 = 0
+```
+
+Como é divisão inteira, o resultado bruto fica `0`, perdendo o valor fracionário.
+
+**Correto — multiplicar o numerador pelo fator de escala antes de dividir:**
+
+```cpp
+rawResult = (rawA * scale) / rawB;
+```
+
+```text
+(384 * 256) / 512 = 192
+192 / 256 = 0.75
+```
+
