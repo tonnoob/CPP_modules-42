@@ -55,7 +55,32 @@ Resolução dos módulos de C++ da 42.
 - Abstração: manipular objetos pela sua interface, não pelos detalhes internos.
 - Nomes claros para classes, atributos e métodos.
 
-## CPP02: Aritmética de ponto fixo
+## CPP02: Forma Canônica Ortodoxa, sobrecarga e ponto fixo
+
+O CPP02 aprofunda a classe `Fixed` e introduz a representação de números em
+ponto fixo. Também pratica sobrecarga de operadores. Por exemplo, a sobrecarga
+do operador `<<` permite enviar um objeto `Fixed` para um fluxo de saída como
+`std::cout`. Essa sobrecarga é um exemplo de polimorfismo ad hoc: a operação
+tem implementações diferentes conforme os tipos envolvidos. Aqui, isso não
+significa herança nem polimorfismo dinâmico com funções virtuais.
+
+Os exercícios praticam:
+
+- Forma Canônica Ortodoxa: construtor padrão, construtor de cópia,
+  operador de atribuição e destrutor.
+- Construtores sobrecarregados e conversão entre `int`, `float` e `Fixed`.
+- Sobrecarga do operador de inserção `<<` para exibir valores.
+- Sobrecarga de operadores de comparação, aritméticos e de incremento e
+  decremento, incluindo as formas prefixada e pós-fixada.
+- Funções-membro estáticas `min` e `max`, com versões para objetos constantes
+  e não constantes.
+- Representação de números usando aritmética de ponto fixo, preservando uma
+  quantidade definida de bits fracionários.
+
+`-Wshadow` é uma opção do compilador que alerta sobre nomes que ocultam outros
+nomes; ela não aparece nos Makefiles do cpp02 deste repositório.
+
+### O fator de escala
 
 Na classe `Fixed`, com 8 bits fracionários, o fator de escala é:
 
@@ -63,8 +88,8 @@ Na classe `Fixed`, com 8 bits fracionários, o fator de escala é:
 const int scale = 1 << _n_bits; // 256
 ```
 
-O valor bruto `_n` representa o valor real multiplicado por `scale`. Por exemplo,
-`1.5` tem valor bruto `384`, e `2` tem valor bruto `512`.
+O valor bruto `_n` representa o valor real multiplicado por `scale`. Por
+exemplo, `1.5` tem valor bruto `384`, e `2` tem valor bruto `512`.
 
 ### Multiplicação
 
@@ -108,4 +133,21 @@ rawResult = (rawA * scale) / rawB;
 (384 * 256) / 512 = 192
 192 / 256 = 0.75
 ```
+
+## CPP03: Herança
+
+Neste repositório, o CPP03 cobre os exercícios ex00 a ex02. O tema central é
+herança: criar classes derivadas que reutilizam e especializam o comportamento
+de uma classe base.
+
+- `ScavTrap` e `FragTrap` herdam de `ClapTrap` e inicializam seus próprios
+  valores de pontos de vida, energia e dano.
+- `ScavTrap` sobrescreve `attack()` e adiciona `guardGate()`.
+- `FragTrap` herda `attack()` de `ClapTrap` e adiciona `highFivesGuys()`.
+- Acesso `protected` permite às classes derivadas trabalhar com os atributos
+  herdados.
+- Construtores, operadores de cópia e destrutores das classes derivadas
+  mostram como a construção, cópia e destruição envolvem a classe base.
+- O método virtual `attack()` demonstra sobrescrita e polimorfismo dinâmico
+  quando chamado por uma referência ou ponteiro para `ClapTrap`.
 
