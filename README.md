@@ -105,6 +105,8 @@ Os exercícios praticam:
   e não constantes.
 - Representação de números usando aritmética de ponto fixo, preservando uma
   quantidade definida de bits fracionários.
+- Uso de `roundf()` na conversão de `float` para ponto fixo nos exercícios
+  ex01 e ex02, arredondando o valor escalonado antes de armazená-lo.
 
 Como regra geral, do CPP02 ao CPP09, as classes devem seguir a Forma Canônica
 Ortodoxa, a menos que o enunciado de um exercício indique explicitamente o
