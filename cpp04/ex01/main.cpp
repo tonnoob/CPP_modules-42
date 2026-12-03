@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
+/*   By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 21:45:51 by osousa-d          #+#    #+#             */
-/*   Updated: 2026/12/03 05:36:30 by osousa-d         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:03:54 by otton-sousa      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,17 +43,22 @@ int main()
 	pluto->getIdea(0, ideia);
 	std::cout << "Pluto: " << ideia << std::endl;
 
-	std::cout << std::endl << "--- Others Tests  ---" << std::endl;
-// 	Criar um array de ponteiros Animal* contendo metade Dog e metade Cat.
-// Percorrer esse array e apagar cada objeto com delete pelo ponteiro Animal*. Isso testa também os destrutores virtuais.
-// Testar cópia profunda de Cat também.
-// Verificar vazamentos de memória, por exemplo, com Valgrind.
-
+	std::cout << std::endl << std::endl << "--- Others Tests  ---" << std::endl;
+	Animal *animals[4];
+	animals[0] = new Dog();
+	animals[1] = new Cat();
+	animals[2] = new Dog();
+	animals[3] = new Cat();
+	for	(int i = 0; i < 4; i++)
+	{
+		std::cout << "Animal " << i << " is a " << animals[i]->getType() << std::endl;
+		animals[i]->makeSound();
+		delete animals[i];
+	}
 
 	std::cout << std::endl << "--- Delete pluto ---"<< std::endl;
 	delete pluto;
 	std::cout << std::endl << "--- Delete pateta ---"<< std::endl;
 	delete pateta;
-	
 	return 0;
 }

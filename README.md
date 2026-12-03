@@ -84,6 +84,31 @@ delete ponteiro;
 
 Uma referência é um apelido para um objeto existente; um ponteiro guarda um endereço e pode ser redirecionado para outro objeto. Ao usar `new`, libere o objeto com `delete` quando não precisar mais dele.
 
+### `delete` e `delete[]`
+
+O operador usado para destruir precisa corresponder à forma de alocação:
+
+| Alocação | Destruição |
+|---|---|
+| `Tipo* p = new Tipo();` | `delete p;` |
+| `Tipo* p = new Tipo[4];` | `delete[] p;` |
+| `Tipo* itens[4];` com cada posição recebendo um `new` separado | `delete itens[i];` para cada posição |
+
+Por exemplo, `Animal* animals[4]` é um array de quatro ponteiros. Cada posição
+guarda o endereço de um objeto alocado separadamente, como um `Dog` ou um
+`Cat`. O array em si não foi criado com `new[]`; por isso, `delete[] animals`
+é incorreto. Cada objeto deve ser destruído individualmente:
+
+```cpp
+for (int i = 0; i < 4; i++)
+	delete animals[i];
+```
+
+Como esses ponteiros são do tipo `Animal*`, `Animal` precisa ter um destrutor
+virtual (`virtual ~Animal();`). Assim, cada `delete animals[i]` chama primeiro
+o destrutor do tipo real (`Dog` ou `Cat`) e depois `Animal::~Animal()`,
+liberando também os recursos da classe derivada.
+
 ## CPP02: Forma Canônica Ortodoxa, sobrecarga e ponto fixo
 
 O CPP02 aprofunda a classe `Fixed` e introduz a representação de números em
@@ -185,4 +210,3 @@ de uma classe base.
   mostram como a construção, cópia e destruição envolvem a classe base.
 - O método virtual `attack()` demonstra sobrescrita e polimorfismo dinâmico
   quando chamado por uma referência ou ponteiro para `ClapTrap`.
-
