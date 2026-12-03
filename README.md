@@ -55,6 +55,35 @@ Resolução dos módulos de C++ da 42.
 - Abstração: manipular objetos pela sua interface, não pelos detalhes internos.
 - Nomes claros para classes, atributos e métodos.
 
+## Guia rápido de sintaxe C++
+
+O significado de alguns símbolos depende de onde aparecem:
+
+- `objeto.membro`: acessa um atributo ou método de um objeto.
+- `ponteiro->membro`: acessa um atributo ou método através de um ponteiro. É equivalente a `(*ponteiro).membro`.
+- `Tipo* ponteiro`: declara um ponteiro para `Tipo`.
+- `*ponteiro`: acessa o objeto apontado pelo ponteiro (desreferencia).
+- `&objeto`: obtém o endereço de um objeto.
+- `Tipo& referencia`: declara uma referência para um objeto existente.
+- `new Tipo`: aloca memória e cria um objeto; `delete ponteiro` destrói o objeto e libera essa memória.
+
+Exemplo:
+
+```cpp
+Objeto objeto;
+Objeto* ponteiro = new Objeto();
+Objeto& referencia = objeto;
+
+objeto.executar();             // objeto: usa ponto
+ponteiro->executar();          // ponteiro: usa ->
+(*ponteiro).executar();        // forma equivalente a ->
+referencia.executar();         // referência: usa ponto
+
+delete ponteiro;
+```
+
+Uma referência é um apelido para um objeto existente; um ponteiro guarda um endereço e pode ser redirecionado para outro objeto. Ao usar `new`, libere o objeto com `delete` quando não precisar mais dele.
+
 ## CPP02: Forma Canônica Ortodoxa, sobrecarga e ponto fixo
 
 O CPP02 aprofunda a classe `Fixed` e introduz a representação de números em
@@ -76,6 +105,10 @@ Os exercícios praticam:
   e não constantes.
 - Representação de números usando aritmética de ponto fixo, preservando uma
   quantidade definida de bits fracionários.
+
+Como regra geral, do CPP02 ao CPP09, as classes devem seguir a Forma Canônica
+Ortodoxa, a menos que o enunciado de um exercício indique explicitamente o
+contrário.
 
 `-Wshadow` é uma opção do compilador que alerta sobre nomes que ocultam outros
 nomes; ela não aparece nos Makefiles do cpp02 deste repositório.
