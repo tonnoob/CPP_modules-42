@@ -6,7 +6,7 @@
 #    By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/05 16:40:07 by otton-sousa       #+#    #+#              #
-#    Updated: 2026/12/06 04:51:36 by otton-sousa      ###   ########.fr        #
+#    Updated: 2026/12/06 17:45:53 by otton-sousa      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,7 @@ NAME = Bureaucrat
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS = main.cpp Bureaucrat.cpp
+SRCS = main.cpp Bureaucrat.cpp Form.cpp
 OBJ_DIR = objs
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.cpp=.o))
 

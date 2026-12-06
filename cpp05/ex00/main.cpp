@@ -6,7 +6,7 @@
 /*   By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:40:04 by otton-sousa       #+#    #+#             */
-/*   Updated: 2026/12/06 05:01:26 by otton-sousa      ###   ########.fr       */
+/*   Updated: 2026/12/06 17:43:10 by otton-sousa      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,58 +35,62 @@ int main()
 	try
 	{
 		boss.incGrade();
-		std::cout << "Grade 1 was incremented" << std::endl;
+		std::cout << "Unexpected behavior: grade 1 was incremented" << std::endl;
 	}
 	catch (const Bureaucrat::GradeTooHighException& error)
 	{
-		std::cout << error.what() << std::endl;
+		std::cout << "Expected behavior: \033[36m" << error.what()
+			  << "\033[0m" << std::endl;
 	}
 	catch (const std::exception& error)
 	{
-		std::cout << "Unexpected exception: " << error.what() << std::endl;
+		std::cout << "Unexpected behavior: " << error.what() << std::endl;
 	}
 
 	try
 	{
 		trainee.decGrade();
-		std::cout << "Grade 150 was decremented" << std::endl;
+		std::cout << "Unexpected behavior: grade 150 was decremented" << std::endl;
 	}
 	catch (const Bureaucrat::GradeTooLowException& error)
 	{
-		std::cout << error.what() << std::endl;
+		std::cout << "Expected behavior: \033[35m" << error.what()
+			  << "\033[0m" << std::endl;
 	}
 	catch (const std::exception& error)
 	{
-		std::cout << "Unexpected exception: " << error.what() << std::endl;
+		std::cout << "Unexpected behavior: " << error.what() << std::endl;
 	}
 
 	std::cout << "\n--- Invalid constructor grades ---" << std::endl;
 	try
 	{
 		Bureaucrat invalid_high("Too high", 0);
-		std::cout << "Grade 0 was accepted" << std::endl;
+		std::cout << "Unexpected behavior: grade 0 was accepted" << std::endl;
 	}
 	catch (const Bureaucrat::GradeTooHighException& error)
 	{
-		std::cout << error.what() << std::endl;
+		std::cout << "Expected behavior: \033[36m" << error.what()
+			  << "\033[0m" << std::endl;
 	}
 	catch (const std::exception& error)
 	{
-		std::cout << "Unexpected exception: " << error.what() << std::endl;
+		std::cout << "Unexpected behavior: " << error.what() << std::endl;
 	}
 
 	try
 	{
 		Bureaucrat invalid_low("Too low", 151);
-		std::cout << "Grade 151 was accepted" << std::endl;
+		std::cout << "Unexpected behavior: grade 151 was accepted" << std::endl;
 	}
 	catch (const Bureaucrat::GradeTooLowException& error)
 	{
-		std::cout << error.what() << std::endl;
+		std::cout << "Expected behavior: \033[35m" << error.what()
+			  << "\033[0m" << std::endl;
 	}
 	catch (const std::exception& error)
 	{
-		std::cout << "Unexpected exception: " << error.what() << std::endl;
+		std::cout << "Unexpected behavior: " << error.what() << std::endl;
 	}
 
 	return 0;

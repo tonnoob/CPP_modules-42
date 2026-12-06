@@ -11,8 +11,9 @@ Resolução dos módulos de C++ da 42.
 - [Guia de convenções](#guia-de-convenções)
 - [Guia rápido de sintaxe C++](#guia-rápido-de-sintaxe-c)
 - [Conceitos gerais de POO](#conceitos-gerais-de-poo)
-- [CPP00](#cpp00)
-- [CPP01](#cpp01)
+- [Conceitos estudados](#conceitos-estudados)
+- [CPP00 detalhado](#cpp00-introdução-ao-c-e-classes)
+- [CPP01 detalhado](#cpp01-memória-referências-e-ponteiros)
 - [CPP02](#cpp02-forma-canônica-ortodoxa-sobrecarga-e-ponto-fixo)
 - [CPP03](#cpp03-herança)
 - [CPP04](#cpp04-subtipagem-polimorfismo-cópia-profunda-e-classes-abstratas)
@@ -20,7 +21,7 @@ Resolução dos módulos de C++ da 42.
 ## Por que C++ e programação orientada a objetos
 
 O C é uma linguagem de programação procedural. Nesse modelo, o programa é
-organizado principalmente por funções que manipulam estruturas de dados. Isso
+organizado principalmente por [funções](#funcao-livre "Operação que executa uma tarefa") que manipulam [estruturas de dados](#atributo "Dados associados a um modelo"). Isso
 funciona bem para muitos problemas, mas faz os dados e as operações sobre eles
 ficarem separados. Em programas maiores, essa separação pode dificultar manter
 que cada parte altere apenas os dados que deveria alterar.
@@ -42,10 +43,10 @@ void phone_clear(Phone *phone);
 ```
 
 Em C++, Bjarne Stroustrup criou o `C with Classes`, depois chamado de C++, para
-adicionar recursos de orientação a objetos ao C. O objetivo não foi substituir a
+adicionar recursos de [orientação a objetos](#classe "Modelo que agrupa dados e operações") ao C. O objetivo não foi substituir a
 programação procedural, mas permitir que dados e operações fossem agrupados em
-classes. O C++ manteve muitos recursos e conceitos compatíveis com C, enquanto
-adicionou classes, herança, polimorfismo, referências, templates e outros
+[classes](#classe "Modelo que declara atributos e métodos"). O C++ manteve muitos recursos e conceitos compatíveis com C, enquanto
+adicionou [classes](#classe "Modelo que declara atributos e métodos"), [herança](#heranca "Relacionamento entre classes base e derivadas"), [polimorfismo](#polimorfismo "Comportamento escolhido pelo tipo real do objeto"), [referências](#referencia "Apelido para um objeto existente"), [templates](#template "Código parametrizado por tipo") e outros
 mecanismos.
 
 Na orientação a objetos, um tipo não representa apenas dados. Ele também pode
@@ -64,7 +65,7 @@ public:
 };
 ```
 
-Esse modelo ajuda a resolver problemas como:
+Esse [modelo](#classe "Modelo que declara atributos e métodos") ajuda a resolver problemas como:
 
 - aumentar a complexidade de sistemas grandes;
 - permitir que dados internos sejam protegidos por uma interface;
@@ -80,72 +81,72 @@ objetos, responsabilidades e relações entre tipos.
 
 ## Glossário essencial
 
-- **Classe:** modelo ou tipo que declara atributos e métodos. `Animal` é uma
+- <a id="classe"></a>**Classe:** modelo ou tipo que declara atributos e métodos. `Animal` é uma
   classe que representa um animal.
-- **Objeto:** instância concreta de uma classe. `Dog dog;` cria um objeto `dog`
+- <a id="objeto"></a>**Objeto:** instância concreta de uma classe. `Dog dog;` cria um objeto `dog`
   do tipo `Dog`.
-- **Instanciação:** ação de criar um objeto a partir de uma classe.
-- **Instância:** outro nome para objeto. Instanciação cria uma instância.
-- **Atributo:** dado armazenado dentro de um objeto. `_type` é um atributo da
+- <a id="instanciacao"></a>**Instanciação:** ação de criar um objeto a partir de uma classe.
+- <a id="instancia"></a>**Instância:** outro nome para objeto. Instanciação cria uma instância.
+- <a id="atributo"></a>**Atributo:** dado armazenado dentro de um objeto. `_type` é um atributo da
   classe `Animal`.
-- **Campo:** termo geral para um dado declarado em uma classe ou estrutura.
+- <a id="campo"></a>**Campo:** termo geral para um dado declarado em uma classe ou estrutura.
   Neste repositório, atributos privados são chamados de campos.
-- **Método:** função membro declarada dentro de uma classe. `makeSound()` é um
+- <a id="metodo"></a>**Método:** função membro declarada dentro de uma classe. `makeSound()` é um
   método de `Animal`.
-- **Função membro:** mesmo conceito de método em C++; pertence a uma classe e
+- <a id="funcao-membro"></a>**Função membro:** mesmo conceito de método em C++; pertence a uma classe e
   pode acessar seus atributos.
-- **Função livre:** função que não pertence a uma classe. `printAnimal()` seria
+- <a id="funcao-livre"></a>**Função livre:** função que não pertence a uma classe. `printAnimal()` seria
   uma função livre que recebe um `Animal` como parâmetro.
-- **Construtor:** método especial que inicializa um objeto no momento em que ele
+- <a id="construtor"></a>**Construtor:** método especial que inicializa um objeto no momento em que ele
   é criado.
-- **Construtor padrão:** construtor que pode ser chamado sem argumentos.
-- **Construtor parametrizado:** construtor que recebe argumentos para definir o
+- <a id="construtor-padrao"></a>**Construtor padrão:** construtor que pode ser chamado sem argumentos.
+- <a id="construtor-parametrizado"></a>**Construtor parametrizado:** construtor que recebe argumentos para definir o
   estado inicial do objeto.
-- **Construtor de cópia:** construtor que cria um objeto copiando outro objeto
+- <a id="construtor-copia"></a>**Construtor de cópia:** construtor que cria um objeto copiando outro objeto
   do mesmo tipo.
-- **Operador de atribuição:** operador `=` que copia ou transfere o estado de um
+- <a id="operador-atribuicao"></a>**Operador de atribuição:** operador `=` que copia ou transfere o estado de um
   objeto para um objeto já existente.
-- **Destrutor:** método especial chamado quando um objeto deixa de existir. É
+- <a id="destrutor"></a>**Destrutor:** método especial chamado quando um objeto deixa de existir. É
   usado para liberar recursos que o objeto possui.
-- **Forma Canônica Ortodoxa:** conjunto de operações básico para uma classe:
+- <a id="forma-canonica-ortodoxa"></a>**Forma Canônica Ortodoxa:** conjunto de operações básico para uma classe:
   construtor padrão, construtor de cópia, operador de atribuição e destrutor.
-- **Referência:** apelido para um objeto existente. `Animal&` representa uma
+- <a id="referencia"></a>**Referência:** apelido para um objeto existente. `Animal&` representa uma
   referência para um objeto do tipo `Animal`.
-- **Ponteiro:** variável que guarda um endereço de memória e pode apontar para um
+- <a id="ponteiro"></a>**Ponteiro:** variável que guarda um endereço de memória e pode apontar para um
   objeto.
-- **Namespace:** região nomeada que organiza identificadores e evita colisões.
+- <a id="namespace"></a>**Namespace:** região nomeada que organiza identificadores e evita colisões.
   `std::string` usa o namespace `std`.
-- **Cabeçalho:** arquivo `.hpp` ou `.h` que declara tipos e interfaces para serem
+- <a id="cabecalho"></a>**Cabeçalho:** arquivo `.hpp` ou `.h` que declara tipos e interfaces para serem
   compartilhados por outros arquivos.
-- **Implementação:** código dentro de um arquivo `.cpp` que define o corpo dos
+- <a id="implementacao"></a>**Implementação:** código dentro de um arquivo `.cpp` que define o corpo dos
   métodos declarados no cabeçalho.
-- **Interface pública:** conjunto de métodos e tipos acessíveis a quem usa uma
+- <a id="interface-publica"></a>**Interface pública:** conjunto de métodos e tipos acessíveis a quem usa uma
   classe.
-- **Encapsulamento:** esconder detalhes internos e controlar o acesso por meio
+- <a id="encapsulamento"></a>**Encapsulamento:** esconder detalhes internos e controlar o acesso por meio
   de uma interface pública.
-- **Herança:** criação de uma classe derivada a partir de uma classe base. Uma
+- <a id="heranca"></a>**Herança:** criação de uma classe derivada a partir de uma classe base. Uma
   classe derivada reutiliza e pode especializar o comportamento da base.
-- **Classe derivada:** classe criada a partir de outra classe, por exemplo
+- <a id="classe-derivada"></a>**Classe derivada:** classe criada a partir de outra classe, por exemplo
   `Dog : public Animal`.
-- **Classe base:** classe da qual outra classe deriva, por exemplo `Animal` em
+- <a id="classe-base"></a>**Classe base:** classe da qual outra classe deriva, por exemplo `Animal` em
   relação a `Dog`.
-- **Polimorfismo:** capacidade de tratar objetos derivados por meio de uma
+- <a id="polimorfismo"></a>**Polimorfismo:** capacidade de tratar objetos derivados por meio de uma
   referência ou ponteiro para a classe base, escolhendo a implementação correta.
-- **Função virtual:** método que pode ser sobrescrito por uma classe derivada e
+- <a id="funcao-virtual"></a>**Função virtual:** método que pode ser sobrescrito por uma classe derivada e
   chamado dinamicamente por uma referência ou ponteiro da base.
-- **Função puramente virtual:** função virtual sem implementação na classe base,
+- <a id="funcao-puramente-virtual"></a>**Função puramente virtual:** função virtual sem implementação na classe base,
   declarada com `= 0`.
-- **Classe abstrata:** classe que possui pelo menos uma função puramente virtual
+- <a id="classe-abstrata"></a>**Classe abstrata:** classe que possui pelo menos uma função puramente virtual
   e não pode ser instanciada diretamente.
-- **Sobrescrita:** fornecimento de uma implementação própria de uma função
+- <a id="sobrescrita"></a>**Sobrescrita:** fornecimento de uma implementação própria de uma função
   virtual em uma classe derivada.
-- **Sobrecarga:** declaração de várias funções ou operadores com o mesmo nome,
+- <a id="sobrecarga"></a>**Sobrecarga:** declaração de várias funções ou operadores com o mesmo nome,
   mas assinaturas diferentes.
-- **Exceção:** objeto que representa uma condição excepcional durante a
+- <a id="excecao"></a>**Exceção:** objeto que representa uma condição excepcional durante a
   execução. É lançado por `throw` e tratado por `catch`.
-- **Classe aninhada:** classe declarada dentro de outra classe, como
+- <a id="classe-aninhada"></a>**Classe aninhada:** classe declarada dentro de outra classe, como
   `Dog::InvalidBreedException`.
-- **Template:** mecanismo que permite escrever código parametrizado por tipo,
+- <a id="template"></a>**Template:** mecanismo que permite escrever código parametrizado por tipo,
   como `std::vector<int>`.
 
 ## Guia de convenções
@@ -187,73 +188,38 @@ public:
 };
 ```
 
-Atributos privados usam prefixo `_` para separar visualmente o estado interno da
-classe dos parâmetros e métodos. Atributos `const` devem ser inicializados na
-lista de inicialização do construtor. Uma classe abstrata é determinada por uma
-função puramente virtual, como `virtual void makeSound() const = 0`.
-
-## Conceitos estudados
-
-### CPP00
-
-- Diferenças básicas entre C e C++.
-- Uso de `iostream` para entrada e saída.
-- Uso da classe `std::string`.
-- Definição de classes, atributos e métodos.
-- Separação entre declaração em arquivos `.hpp` e implementação em `.cpp`.
-- Modificadores de acesso `public` e `private`.
-- Construtores e destrutores.
-- Encapsulamento de dados.
-- Uso de `std::getline` para ler entradas completas.
-- Validação e formatação de dados.
-- Constantes, índices e manipulação de strings.
-- Uso de objetos em memória na pilha.
-
-### CPP01
-
-- Alocação de objetos na pilha e no heap.
-- Uso de `new` e `delete`.
-- Diferença entre ponteiro e referência.
-- Uso de referências para evitar cópias desnecessárias.
-- Uso de ponteiros quando o objeto pode não existir.
-- Diferença entre passar por valor, por referência e por ponteiro.
-- Ciclo de vida de objetos e destruição automática ou manual.
-- Manipulação de ponteiros para ponteiros.
-- Ponteiros para membros de uma classe.
-- Uso de arrays dinâmicos com `new[]` e `delete[]`.
-- Ponteiros para funções-membro.
-- Uso de tabelas de despacho para escolher métodos.
-- Tratamento de `stdin` com `std::getline`.
-- Leitura e substituição de conteúdo em arquivos.
-- Fluxo de execução com `ifstream` e `ofstream`.
-- Manipulação segura de strings com `find`, `replace`, `length` e substrings.
-- Uso do método `const` em funções que não modificam o objeto.
+[Atributos privados](#atributo "Dado armazenado dentro de um objeto") usam prefixo `_` para separar visualmente o estado interno da
+[classe](#classe "Modelo que declara atributos e métodos") dos parâmetros e [métodos](#metodo "Função membro declarada dentro de uma classe"). Atributos `const` devem ser inicializados na
+lista de inicialização do [construtor](#construtor "Método que inicializa um objeto"). Uma [classe abstrata](#classe-abstrata "Classe que não pode ser instanciada diretamente") é determinada por uma
+[função puramente virtual](#funcao-puramente-virtual "Função virtual sem implementação na classe base"), como `virtual void makeSound() const = 0`.
 
 ## Conceitos gerais de POO
 
-- Classe como modelo e objeto como instância.
-- Atributos representam estado.
-- Métodos representam comportamento.
-- Encapsulamento: esconder dados internos e expor uma interface.
+- [Classe](#classe "Modelo que declara atributos e métodos") como modelo e [objeto](#objeto "Instância concreta de uma classe") como instância.
+- [Atributos](#atributo "Dados armazenados dentro de um objeto") representam estado.
+- [Métodos](#metodo "Funções membro declaradas dentro de uma classe") representam comportamento.
+- [Encapsulamento](#encapsulamento "Ocultar detalhes internos atrás de uma interface"):
+esconder dados internos e expor uma interface.
 - Composição: um objeto pode conter ou referenciar outros objetos.
 - Responsabilidade única: cada classe possui um propósito claro.
 - Comunicação entre objetos por meio de métodos.
-- Uso de construtores para inicializar objetos.
-- Uso de destrutores para liberar recursos.
-- Abstração: manipular objetos pela sua interface, não pelos detalhes internos.
-- Nomes claros para classes, atributos e métodos.
+- Uso de [construtores](#construtor "Método que inicializa um objeto") para inicializar objetos.
+- Uso de [destrutores](#destrutor "Método chamado quando um objeto é destruído") para liberar recursos.
+- [Abstração](#classe-abstrata "Manipular tipos pela sua interface"):
+manipular objetos pela sua interface, não pelos detalhes internos.
+- Nomes claros para [classes](#classe "Modelo que declara atributos e métodos"), [atributos](#atributo "Dados armazenados dentro de um objeto") e [métodos](#metodo "Funções membro declaradas dentro de uma classe").
 
 ## Guia rápido de sintaxe C++
 
 O significado de alguns símbolos depende de onde aparecem:
 
-- `objeto.membro`: acessa um atributo ou método de um objeto.
-- `ponteiro->membro`: acessa um atributo ou método através de um ponteiro. É equivalente a `(*ponteiro).membro`.
-- `Tipo* ponteiro`: declara um ponteiro para `Tipo`.
-- `*ponteiro`: acessa o objeto apontado pelo ponteiro (desreferencia).
+- `objeto.membro`: acessa um [atributo](#atributo "Dado armazenado dentro de um objeto") ou [método](#metodo "Função membro declarada dentro de uma classe") de um [objeto](#objeto "Instância concreta de uma classe").
+- `ponteiro->membro`: acessa um atributo ou método através de um [ponteiro](#ponteiro "Variável que guarda um endereço de memória"). É equivalente a `(*ponteiro).membro`.
+- `Tipo* ponteiro`: declara um [ponteiro](#ponteiro "Variável que guarda um endereço de memória") para `Tipo`.
+- `*ponteiro`: acessa o [objeto](#objeto "Instância concreta de uma classe") apontado pelo ponteiro (desreferencia).
 - `&objeto`: obtém o endereço de um objeto.
-- `Tipo& referencia`: declara uma referência para um objeto existente.
-- `new Tipo`: aloca memória e cria um objeto; `delete ponteiro` destrói o objeto e libera essa memória.
+- `Tipo& referencia`: declara uma [referência](#referencia "Apelido para um objeto existente") para um objeto existente.
+- `new Tipo`: aloca memória e cria um [objeto](#objeto "Instância concreta de uma classe"); `delete ponteiro` destrói o objeto e libera essa memória.
 
 ### Tipos da biblioteca padrão e `std::`
 
@@ -273,43 +239,12 @@ public:
 };
 ```
 
-`<string>` é o cabeçalho; `std` é o namespace da biblioteca padrão, e `string` é
+`<string>` é o [cabeçalho](#cabecalho "Arquivo que declara tipos e interfaces"); `std` é o [namespace](#namespace "Região nomeada que organiza identificadores") da biblioteca padrão, e `string` é
 o tipo declarado nele. Portanto, `std::string` significa o tipo `string` dentro
-do namespace `std`. Não é o `std::` que indica qual biblioteca deve ser
-incluída: o `#include` faz isso. Por exemplo, `std::cout` é declarado em
-`<iostream>`.
-
-Em projetos da 42, os exercícios podem pedir que tipos da biblioteca padrão
-sejam escritos com o namespace explícito, por exemplo `std::string`, em vez de
-`using namespace std;`. Essa exigência deve ser conferida no enunciado e nas
-normas aplicáveis ao módulo.
+do namespace `std`. O exercício pode exigir o uso explícito de `std::`.
 
 O cabeçalho é declarado normalmente no arquivo `.hpp` que precisa conhecer o
 tipo. Ele não precisa ser incluído novamente em todos os usos do mesmo tipo.
-Por exemplo, se `Contact.hpp` inclui `<string>`, `Contact.cpp` não precisa
-repetir `#include <string>` para usar o tipo já declarado pelo header que
-incluiu. Isso é diferente de repetir `std::` em cada declaração ou expressão:
-a qualificação pode ser evitada por `using`, mas isso não é recomendado quando
-a regra exige nomes explícitos. Em nomes qualificados, escrever `std::string`
-também deixa clara a origem do tipo e o diferencia de uma classe própria como
-`Contact`.
-
-Exemplo:
-
-```cpp
-Objeto objeto;
-Objeto* ponteiro = new Objeto();
-Objeto& referencia = objeto;
-
-objeto.executar();             // objeto: usa ponto
-ponteiro->executar();          // ponteiro: usa ->
-(*ponteiro).executar();        // forma equivalente a ->
-referencia.executar();         // referência: usa ponto
-
-delete ponteiro;
-```
-
-Uma referência é um apelido para um objeto existente; um ponteiro guarda um endereço e pode ser redirecionado para outro objeto. Ao usar `new`, libere o objeto com `delete` quando não precisar mais dele.
 
 ### `delete` e `delete[]`
 
@@ -321,24 +256,155 @@ O operador usado para destruir precisa corresponder à forma de alocação:
 | `Tipo* p = new Tipo[4];` | `delete[] p;` |
 | `Tipo* itens[4];` com cada posição recebendo um `new` separado | `delete itens[i];` para cada posição |
 
-Por exemplo, `Animal* animals[4]` é um array de quatro ponteiros. Cada posição
-guarda o endereço de um objeto alocado separadamente, como um `Dog` ou um
-`Cat`. O array em si não foi criado com `new[]`; por isso, `delete[] animals`
-é incorreto. Cada objeto deve ser destruído individualmente:
-
 ```cpp
 for (int i = 0; i < 4; i++)
 	delete animals[i];
 ```
 
-Como esses ponteiros são do tipo `Animal*`, `Animal` precisa ter um destrutor
-virtual (`virtual ~Animal();`). Assim, cada `delete animals[i]` chama primeiro
-o destrutor do tipo real (`Dog` ou `Cat`) e depois `Animal::~Animal()`,
-liberando também os recursos da classe derivada.
+## Conceitos estudados
+
+### CPP00
+
+- Diferenças básicas entre C e C++.
+- Uso de `iostream` para entrada e saída.
+- Uso da classe `std::string`.
+- Definição de [classes](#classe "Modelo que declara atributos e métodos"), [atributos](#atributo "Dados armazenados dentro de um objeto") e [métodos](#metodo "Funções membro declaradas dentro de uma classe").
+- Separação entre declaração em arquivos [`.hpp`](#cabecalho "Arquivo que declara tipos e interfaces") e [implementação](#implementacao "Arquivo que define o corpo dos métodos") em `.cpp`.
+- Modificadores de acesso `public` e `private`.
+- [Construtores](#construtor "Método que inicializa um objeto") e [destrutores](#destrutor "Método chamado quando um objeto é destruído").
+- [Encapsulamento](#encapsulamento "Ocultar detalhes internos atrás de uma interface") de dados.
+- Uso de `std::getline` para ler entradas completas.
+- Validação e formatação de dados.
+- Constantes, índices e manipulação de strings.
+- Uso de [objetos](#objeto "Instância concreta de uma classe") em memória na pilha.
+
+### CPP01
+
+- Alocação de [objetos](#objeto "Instância concreta de uma classe") na pilha e no heap.
+- Uso de `new` e `delete`.
+- Diferença entre [ponteiro](#ponteiro "Variável que guarda um endereço de memória") e [referência](#referencia "Apelido para um objeto existente").
+- Uso de referências para evitar cópias desnecessárias.
+- Uso de ponteiros quando o objeto pode não existir.
+- Diferença entre passar por valor, por referência e por ponteiro.
+- Ciclo de vida de [objetos](#objeto "Instância concreta de uma classe") e destruição automática ou manual.
+- Manipulação de ponteiros para ponteiros.
+- [Ponteiros](#ponteiro "Variável que guarda um endereço de memória") para membros de uma [classe](#classe "Modelo que declara atributos e métodos").
+- Uso de arrays dinâmicos com `new[]` e `delete[]`.
+- Ponteiros para funções-membro.
+- Uso de tabelas de despacho para escolher métodos.
+- Tratamento de `stdin` com `std::getline`.
+- Leitura e substituição de conteúdo em arquivos.
+- Fluxo de execução com `ifstream` e `ofstream`.
+- Manipulação segura de strings com `find`, `replace`, `length` e substrings.
+- Uso do [método](#metodo "Funções membro declaradas dentro de uma classe") `const` em funções que não modificam o objeto.
+
+### CPP02
+
+- Forma Canônica Ortodoxa: construtor padrão, construtor de cópia, operador de
+  atribuição e destrutor.
+- Sobrecarga de operadores e conversões entre tipos.
+- Representação de números em ponto fixo.
+- Operadores aritméticos, de comparação, incremento e decremento.
+- Funções-membro estáticas `min` e `max`.
+- Conversão de `float` usando `roundf()` nos exercícios ex01 e ex02.
+
+### CPP03
+
+- Herança entre classes.
+- Construtores e destrutores em hierarquias.
+- Modificador `protected`.
+- Sobrescrita de métodos com `virtual`.
+- Polimorfismo dinâmico por ponteiros e referências.
+- Especialização de comportamentos em `ScavTrap` e `FragTrap`.
+
+### CPP04
+
+- Subtipagem e polimorfismo.
+- Funções virtuais e destrutores virtuais.
+- Cópia rasa e cópia profunda.
+- Responsabilidade pela memória armazenada em atributos ponteiro.
+- Funções puramente virtuais e classes abstratas.
+- Hierarquia `Animal`, `Dog`, `Cat` e `AAnimal`.
+
+## CPP00: Introdução ao C++ e classes
+
+O CPP00 introduz a diferença entre C e C++ sem começar por herança ou
+polimorfismo. Os primeiros conceitos são a declaração de [classes](#classe "Modelo que declara atributos e métodos"), a separação entre atributos privados e interface pública e o uso de
+[objetos](#objeto "Instância concreta de uma classe") em memória na pilha.
+
+Uma [classe](#classe "Modelo que declara atributos e métodos") define um novo tipo com
+[dados](#atributo "Dados armazenados dentro de um objeto") e
+[métodos](#metodo "Funções membro declaradas dentro de uma classe"). A parte
+`private` protege o estado interno e `public` oferece a interface usada pelo
+restante do programa.
+
+```cpp
+class Contact
+{
+private:
+	std::string _name;
+
+public:
+	Contact();
+	void setName(const std::string& name);
+	const std::string& getName() const;
+};
+```
+
+Nesse exemplo, `_name` representa o estado do objeto e os métodos controlam
+como esse estado é alterado ou consultado. Se o código precisar apenas ler
+`_name`, o getter pode ser `const`.
+
+- `class` define um novo tipo com dados e comportamentos.
+- `private` restringe o acesso aos dados internos.
+- `public` expõe os [métodos](#metodo "Funções membro declaradas dentro de uma classe") da interface.
+- O [construtor](#construtor "Método que inicializa um objeto") prepara o objeto antes do primeiro uso.
+- O [destrutor](#destrutor "Método chamado quando um objeto é destruído") executa a limpeza automática ao final do ciclo de vida.
+- [`std::string`](#namespace "Tipo da biblioteca padrão") representa texto e evita trabalhar diretamente com `char*`.
+- [`std::getline`](#namespace "Entrada completa do objeto std::cin") lê uma linha inteira da entrada.
+
+## CPP01: Memória, referências e ponteiros
+
+O CPP01 separa objetos que vivem automaticamente na pilha daqueles que são
+criados manualmente no heap. O modo de armazenamento também influencia como o
+objeto é passado entre funções.
+
+```cpp
+Zombie zombie("Franco"); // pilha
+Zombie* heapZombie = newZombie("Jorge"); // heap
+
+zombie.announce();
+heapZombie->announce();
+delete heapZombie;
+```
+
+A referência representa um objeto que já existe:
+
+```cpp
+void heal(Zombie& zombie);
+```
+
+O ponteiro representa um endereço e pode indicar que o objeto não existe:
+
+```cpp
+Zombie* zombie = NULL;
+```
+
+A responsabilidade de liberar objetos criados por `new` pertence ao código que
+os cria. Objetos na pilha não precisam ser destruídos manualmente.
+
+- Na pilha, o [destrutor](#destrutor "Método chamado quando um objeto é destruído") executa ao sair do escopo.
+- No heap, `new` cria o objeto e `delete` libera a memória.
+- Uma [referência](#referencia "Apelido para um objeto existente") representa um objeto existente e não precisa ser desalocada.
+- Um [ponteiro](#ponteiro "Variável que guarda um endereço de memória") pode representar ausência com `NULL` ou `nullptr`, conforme o padrão permitido.
+- Passar por referência evita cópia e permite modificar o objeto original.
+- Passar por ponteiro permite decidir se o objeto existe ou não.
+- `new[]` exige `delete[]`; `new` exige `delete`.
+- Arquivos são tratados com `ifstream` para leitura e `ofstream` para escrita.
 
 ## CPP02: Forma Canônica Ortodoxa, sobrecarga e ponto fixo
 
-O CPP02 aprofunda a classe `Fixed` e introduz a representação de números em
+O CPP02 aprofunda a [classe](#classe "Modelo que declara atributos e métodos") `Fixed` e introduz a representação de números em
 ponto fixo. Também pratica sobrecarga de operadores. Por exemplo, a sobrecarga
 do operador `<<` permite enviar um objeto `Fixed` para um fluxo de saída como
 `std::cout`. Essa sobrecarga é um exemplo de polimorfismo ad hoc: a operação
@@ -347,10 +413,10 @@ significa herança nem polimorfismo dinâmico com funções virtuais.
 
 Os exercícios praticam:
 
-- Forma Canônica Ortodoxa: construtor padrão, construtor de cópia,
-  operador de atribuição e destrutor.
+- [Forma Canônica Ortodoxa](#forma-canonica-ortodoxa "Conjunto básico de operações especiais de uma classe"): [construtor padrão](#construtor-padrao "Construtor sem argumentos obrigatórios"), [construtor de cópia](#construtor-copia "Construtor que cria uma cópia de outro objeto"),
+  [operador de atribuição](#operador-atribuicao "Operador usado para atribuir estado a um objeto existente") e [destrutor](#destrutor "Método chamado quando um objeto é destruído").
 - Construtores sobrecarregados e conversão entre `int`, `float` e `Fixed`.
-- Sobrecarga do operador de inserção `<<` para exibir valores.
+- [Sobrecarga](#sobrecarga "Várias funções ou operadores com nomes iguais e assinaturas diferentes") do operador de inserção `<<` para exibir valores.
 - Sobrecarga de operadores de comparação, aritméticos e de incremento e
   decremento, incluindo as formas prefixada e pós-fixada.
 - Funções-membro estáticas `min` e `max`, com versões para objetos constantes
@@ -360,8 +426,7 @@ Os exercícios praticam:
 - Uso de `roundf()` na conversão de `float` para ponto fixo nos exercícios
   ex01 e ex02, arredondando o valor escalonado antes de armazená-lo.
 
-Como regra geral, do CPP02 ao CPP09, as classes devem seguir a Forma Canônica
-Ortodoxa, a menos que o enunciado de um exercício indique explicitamente o
+Como regra geral, do CPP02 ao CPP09, as [classes](#classe "Modelo que declara atributos e métodos") devem seguir a [Forma Canônica Ortodoxa](#forma-canonica-ortodoxa "Conjunto básico de operações especiais de uma classe"), a menos que o enunciado de um exercício indique explicitamente o
 contrário.
 
 `-Wshadow` é uma opção do compilador que alerta sobre nomes que ocultam outros
@@ -424,29 +489,29 @@ rawResult = (rawA * scale) / rawB;
 ## CPP03: Herança
 
 Neste repositório, o CPP03 cobre os exercícios ex00 a ex02. O tema central é
-herança: criar classes derivadas que reutilizam e especializam o comportamento
-de uma classe base.
+[herança](#heranca "Relacionamento entre classes base e derivadas"): criar [classes derivadas](#classe-derivada "Classe criada a partir de uma classe base") que reutilizam e especializam o comportamento
+de uma [classe base](#classe-base "Classe da qual outras classes derivam").
 
 - `ScavTrap` e `FragTrap` herdam de `ClapTrap` e inicializam seus próprios
   valores de pontos de vida, energia e dano.
 - `ScavTrap` sobrescreve `attack()` e adiciona `guardGate()`.
 - `FragTrap` herda `attack()` de `ClapTrap` e adiciona `highFivesGuys()`.
-- Acesso `protected` permite às classes derivadas trabalhar com os atributos
+- Acesso `protected` permite às [classes derivadas](#classe-derivada "Classe criada a partir de uma classe base") trabalhar com os [atributos](#atributo "Dados armazenados dentro de um objeto")
   herdados.
-- Construtores, operadores de cópia e destrutores das classes derivadas
+- [Construtores](#construtor "Método que inicializa um objeto"), [operadores de cópia](#construtor-copia "Construtor que cria uma cópia de outro objeto") e [destrutores](#destrutor "Método chamado quando um objeto é destruído") das classes derivadas
   mostram como a construção, cópia e destruição envolvem a classe base.
-- O método virtual `attack()` demonstra sobrescrita e polimorfismo dinâmico
+- O [método virtual](#funcao-virtual "Método cuja implementação pode ser escolhida dinamicamente") `attack()` demonstra [sobrescrita](#sobrescrita "Implementação própria de uma função virtual herdada") e [polimorfismo dinâmico](#polimorfismo "Comportamento escolhido pelo tipo real do objeto")
   quando chamado por uma referência ou ponteiro para `ClapTrap`.
 
 ## CPP04: Subtipagem, polimorfismo, cópia profunda e classes abstratas
 
-O CPP04 trabalha polimorfismo usando uma hierarquia de classes derivadas de
+O CPP04 trabalha [polimorfismo](#polimorfismo "Comportamento escolhido pelo tipo real do objeto") usando uma hierarquia de [classes derivadas](#classe-derivada "Classe criada a partir de uma classe base") de
 `Animal`. O objetivo é entender por que o tipo usado no ponteiro ou na
 referência nem sempre decide qual implementação de um método será executada.
 
 ### Funções virtuais
 
-Uma função declarada como `virtual` em uma classe base pode ser sobrescrita
+Uma [função declarada como `virtual`](#funcao-virtual "Método cuja implementação pode ser escolhida dinamicamente") em uma [classe base](#classe-base "Classe da qual outras classes derivam") pode ser [sobrescrita](#sobrescrita "Implementação própria de uma função virtual herdada")
 pelas classes derivadas:
 
 ```cpp
@@ -472,7 +537,7 @@ animal->makeSound(); // executa Dog::makeSound()
 delete animal;
 ```
 
-Isso é polimorfismo dinâmico: a decisão da implementação ocorre em tempo de
+Isso é [polimorfismo dinâmico](#polimorfismo "Comportamento escolhido pelo tipo real do objeto"): a decisão da implementação ocorre em tempo de
 execução. Sem `virtual`, o compilador escolhe a versão da classe usada no tipo
 estático da variável. O exemplo `WrongAnimal`/`WrongCat` mostra esse problema:
 por meio de `WrongAnimal*`, `makeSound()` chama a implementação de
@@ -480,8 +545,8 @@ por meio de `WrongAnimal*`, `makeSound()` chama a implementação de
 
 ### Destrutor virtual
 
-Quando objetos derivados podem ser destruídos por ponteiros da classe base,
-o destrutor da base deve ser virtual:
+Quando [objetos derivados](#classe-derivada "Classe criada a partir de uma classe base") podem ser destruídos por [ponteiros](#ponteiro "Variável que guarda um endereço de memória") da [classe base](#classe-base "Classe da qual outras classes derivam"),
+o [destrutor](#destrutor "Método chamado quando um objeto é destruído") da base deve ser virtual:
 
 ```cpp
 virtual ~Animal();
@@ -493,7 +558,7 @@ liberados corretamente.
 
 ### Cópia rasa e cópia profunda
 
-Cópias simples não são suficientes quando uma classe possui um ponteiro que
+Cópias simples não são suficientes quando uma [classe](#classe "Modelo que declara atributos e métodos") possui um [ponteiro](#ponteiro "Variável que guarda um endereço de memória") que
 possui memória alocada. Uma cópia rasa copiaria apenas o endereço:
 
 ```cpp
@@ -534,13 +599,13 @@ libera o `Brain` com `delete`, enquanto o programa utiliza `delete` ou
 
 ### Funções puramente virtuais e classes abstratas
 
-Uma função puramente virtual não fornece implementação na classe base:
+Uma [função puramente virtual](#funcao-puramente-virtual "Função virtual sem implementação na classe base") não fornece implementação na [classe base](#classe-base "Classe da qual outras classes derivam"):
 
 ```cpp
 virtual void makeSound() const = 0;
 ```
 
-Uma classe que possui pelo menos uma função puramente virtual é abstrata e não
+Uma [classe](#classe "Modelo que declara atributos e métodos") que possui pelo menos uma [função puramente virtual](#funcao-puramente-virtual "Função virtual sem implementação na classe base") é [abstrata](#classe-abstrata "Classe que não pode ser instanciada diretamente") e não
 pode ser instanciada diretamente. Uma classe derivada que não sobrescreve esse
 método também continua abstrata; para ser concreta e poder ser instanciada,
 deve fornecer sua própria implementação. No ex02, `AAnimal` representa essa
