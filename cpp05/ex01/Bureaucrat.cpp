@@ -6,7 +6,7 @@
 /*   By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:39:59 by otton-sousa       #+#    #+#             */
-/*   Updated: 2026/12/06 04:58:14 by otton-sousa      ###   ########.fr       */
+/*   Updated: 2026/12/07 02:41:07 by otton-sousa      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,4 +74,20 @@ const char* Bureaucrat::GradeTooHighException::what() const throw()
 const char* Bureaucrat::GradeTooLowException::what() const throw()
 {
     return "Grade too low";
+}
+
+void Bureaucrat::signForm(Form &form)
+{
+	try
+	{
+		form.beSigned(*this);
+		std::cout << this->_name << "\033[32m signed \033[0m"
+				  << form.getName() << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cout << this->_name << "\033[31m couldn't sign \033[0m"
+			  << form.getName() << " because " << e.what()
+			  << std::endl;
+	}
 }

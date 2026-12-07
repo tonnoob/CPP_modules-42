@@ -6,14 +6,15 @@
 /*   By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:45:35 by otton-sousa       #+#    #+#             */
-/*   Updated: 2026/12/06 18:03:51 by otton-sousa      ###   ########.fr       */
+/*   Updated: 2026/12/07 02:20:55 by otton-sousa      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FORM_HPP
-#define FORM_HPP
-#include <string>
-#include <exception>
+# define FORM_HPP
+#include "Bureaucrat.hpp"
+
+class Bureaucrat;
 
 class Form
 {
@@ -45,7 +46,7 @@ class Form
 		bool getSigned() const;
 		int getGradeToSign() const;
 		int getGradeToExecute() const;
-
+		void beSigned(Bureaucrat &bureaucrat);
 };
 
 std::ostream &operator<<(std::ostream &out, const Form &current);

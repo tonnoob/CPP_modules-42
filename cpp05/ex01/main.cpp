@@ -6,91 +6,64 @@
 /*   By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:40:04 by otton-sousa       #+#    #+#             */
-/*   Updated: 2026/12/06 17:43:43 by otton-sousa      ###   ########.fr       */
+/*   Updated: 2026/12/07 02:42:25 by otton-sousa      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
 
-int main()
+int main(void)
 {
-	Bureaucrat boss("Mr. Krabs", 1);
-	Bureaucrat manager("Squidward", 2);
-	Bureaucrat fry_cook("SpongeBob", 149);
-	Bureaucrat trainee("Patrick Star", 150);
-
-	std::cout << "\n--- Initial values ---" << std::endl;
-	std::cout << boss << std::endl;
-	std::cout << manager << std::endl;
-	std::cout << fry_cook << std::endl;
-	std::cout << trainee << std::endl;
-
-	std::cout << "\n--- Valid grade changes ---" << std::endl;
-	manager.incGrade();
-	fry_cook.decGrade();
-	std::cout << manager << std::endl;
-	std::cout << fry_cook << std::endl;
-
-	std::cout << "\n--- Boundary exceptions ---" << std::endl;
+	std::cout << "\n\033[33m--- TEST 1: Creating invalid Forms ---\033[0m"
+		<< std::endl;
 	try
 	{
-		boss.incGrade();
-		std::cout << "Unexpected behavior: grade 1 was incremented" << std::endl;
+		Form f1("Impossible Contract", 0, 50);
 	}
-	catch (const Bureaucrat::GradeTooHighException& error)
+	catch (const Form::GradeTooHighException& error)
 	{
-		std::cout << "Expected behavior: \033[36m" << error.what()
-			  << "\033[0m" << std::endl;
+		std::cout << "\033[36m" << error.what() << "\033[0m" << std::endl;
 	}
 	catch (const std::exception& error)
 	{
-		std::cout << "Unexpected behavior: " << error.what() << std::endl;
+		std::cout << "\033[31mUnexpected exception: " << error.what()
+			  << "\033[0m" << std::endl;
 	}
 
 	try
 	{
-		trainee.decGrade();
-		std::cout << "Unexpected behavior: grade 150 was decremented" << std::endl;
+		Form f2("Useless Contract", 50, 151);
 	}
-	catch (const Bureaucrat::GradeTooLowException& error)
+	catch (const Form::GradeTooLowException& error)
 	{
-		std::cout << "Expected behavior: \033[35m" << error.what()
-			  << "\033[0m" << std::endl;
+		std::cout << "\033[35m" << error.what() << "\033[0m" << std::endl;
 	}
 	catch (const std::exception& error)
 	{
-		std::cout << "Unexpected behavior: " << error.what() << std::endl;
+		std::cout << "\033[31mUnexpected exception: " << error.what()
+			  << "\033[0m" << std::endl;
 	}
 
-	std::cout << "\n--- Invalid constructor grades ---" << std::endl;
+	std::cout << "\n\033[33m--- TEST 2: Bureaucrat trying to sign ---\033[0m"
+		<< std::endl;
 	try
 	{
-		Bureaucrat invalid_high("Too high", 0);
-		std::cout << "Unexpected behavior: grade 0 was accepted" << std::endl;
-	}
-	catch (const Bureaucrat::GradeTooHighException& error)
-	{
-		std::cout << "Expected behavior: \033[36m" << error.what()
-			  << "\033[0m" << std::endl;
-	}
-	catch (const std::exception& error)
-	{
-		std::cout << "Unexpected behavior: " << error.what() << std::endl;
-	}
+		Bureaucrat boss("Mr. Crab", 1);
+		Bureaucrat fry_cook("SpongeBob", 10);
+		Form contract("Crab Burger Formula", 1, 10);
 
-	try
-	{
-		Bureaucrat invalid_low("Too low", 151);
-		std::cout << "Unexpected behavior: grade 151 was accepted" << std::endl;
-	}
-	catch (const Bureaucrat::GradeTooLowException& error)
-	{
-		std::cout << "Expected behavior: \033[35m" << error.what()
-			  << "\033[0m" << std::endl;
+		std::cout << contract << std::endl;
+
+		fry_cook.signForm(contract);
+		std::cout << contract << std::endl;
+
+		boss.signForm(contract);
+		std::cout << contract << std::endl;
 	}
 	catch (const std::exception& error)
 	{
-		std::cout << "Unexpected behavior: " << error.what() << std::endl;
+		std::cout << "\033[31mUnexpected error: " << error.what()
+			  << "\033[0m" << std::endl;
 	}
 
 	return 0;

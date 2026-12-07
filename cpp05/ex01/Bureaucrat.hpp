@@ -6,7 +6,7 @@
 /*   By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:40:02 by otton-sousa       #+#    #+#             */
-/*   Updated: 2026/12/06 04:37:48 by otton-sousa      ###   ########.fr       */
+/*   Updated: 2026/12/07 02:21:11 by otton-sousa      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,9 @@
 #include <iostream>
 #include <ostream>
 #include <exception>
+#include "Form.hpp"
+
+class Form;
 
 class Bureaucrat
 {
@@ -44,6 +47,7 @@ class Bureaucrat
 		const int& getGrade() const;
 		void incGrade();
 		void decGrade();
+		void signForm(Form &form);
 };
 
 std::ostream &operator<<(std::ostream &out, const Bureaucrat &current);
