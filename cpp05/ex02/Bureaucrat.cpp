@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Bureaucrat.cpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: otton-sousa <otton-sousa@student.42.fr>    +#+  +:+       +#+        */
+/*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:39:59 by otton-sousa       #+#    #+#             */
-/*   Updated: 2026/12/07 02:41:07 by otton-sousa      ###   ########.fr       */
+/*   Updated: 2026/12/08 22:22:50 by osousa-d         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ const char* Bureaucrat::GradeTooLowException::what() const throw()
     return "Grade too low";
 }
 
-void Bureaucrat::signForm(Form &form)
+void Bureaucrat::signForm(AForm &form)
 {
 	try
 	{
@@ -89,5 +89,23 @@ void Bureaucrat::signForm(Form &form)
 		std::cout << this->_name << "\033[31m couldn't sign \033[0m"
 			  << form.getName() << " because " << e.what()
 			  << std::endl;
+	}
+}
+
+void Bureaucrat::executeForm(AForm const &form) const
+{
+	try
+	{
+		form.execute(*this);
+		std::cout << this->getName()
+			<< " with a grade " << this->getGrade()
+			<< " execute the " << form.getName()
+			<< " which requires grade " << form.getGradeToSign()
+			<< " to sign the grade " << form.getGradeToExecute()
+			<< " and to execute" << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
 	}
 }

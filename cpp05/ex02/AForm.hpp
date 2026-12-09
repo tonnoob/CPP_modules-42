@@ -6,7 +6,7 @@
 /*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:49:32 by osousa-d          #+#    #+#             */
-/*   Updated: 2026/12/07 16:43:37 by osousa-d         ###   ########.fr       */
+/*   Updated: 2026/12/08 21:22:58 by osousa-d         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,13 @@ class AForm
 			public:
 				virtual const char* what() const throw();
 		};
-		
+
+		class NotSignedException : public std::exception
+		{
+			public:
+				virtual const char* what() const throw();
+		};
+
 		const std::string& getName() const;
 		bool getSigned() const;
 		int getGradeToSign() const;

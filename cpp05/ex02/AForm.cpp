@@ -6,7 +6,7 @@
 /*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:45:32 by otton-sousa       #+#    #+#             */
-/*   Updated: 2026/12/07 17:24:40 by osousa-d         ###   ########.fr       */
+/*   Updated: 2026/12/08 21:54:42 by osousa-d         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,10 @@ const char* AForm::GradeTooLowException::what() const throw()
 {
     return "Grade too low";
 }
-
+const char* AForm::NotSignedException::what() const throw()
+{
+	return "Form is not signed";
+}
 const std::string& AForm::getName() const
 {
 	return _name;
@@ -87,9 +90,8 @@ void AForm::beSigned(Bureaucrat &bureaucrat)
 
 void AForm::execute(Bureaucrat const &executor) const
 {
-	// aqui vou ter que tentar fazer executar a ação do formulario
-	// verifcixar se o form ta assinado
+	if (!getSigned())
+		throw AForm::NotSignedException();
 	if (executor.getGrade() > this->_grade_to_execute)
 		throw AForm::GradeTooLowException();
-	//chamar a função que executa da base concreta
 }
